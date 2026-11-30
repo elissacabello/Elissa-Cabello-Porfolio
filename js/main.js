@@ -1,5 +1,14 @@
 // Reserve link widths using their visible labels.
 document.querySelectorAll('nav a, .footer > a').forEach(a => { a.dataset.label = a.textContent; const span = document.createElement("span"); span.textContent = a.textContent; a.replaceChildren(span); });
+document.querySelectorAll('.project-back-link').forEach(link => {
+  link.addEventListener('click', event => {
+    if (!document.referrer) return;
+    const previousPage = new URL(document.referrer);
+    if (previousPage.origin !== location.origin) return;
+    event.preventDefault();
+    history.back();
+  });
+});
 // Add your own image paths here when ready. Empty array disables the effect.
 const images = [
   // 'assets/images/cursor/01.webp',

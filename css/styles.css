@@ -191,6 +191,22 @@ nav a,
     margin: 0 0 45px;
 }
 
+.project-back-link {
+    position: absolute;
+    top: -32px;
+    left: 0;
+    display: inline-block;
+    color: #1018e7;
+    font: 100 24px/1 "neue-haas-grotesk-display", sans-serif;
+    text-decoration: none;
+    transition: transform 180ms ease;
+}
+
+.project-back-link:hover {
+    transform: translateX(-4px);
+    text-decoration: none;
+}
+
 .project-description p {
     font-family: "neue-haas-grotesk-display", sans-serif;
     font-weight: 300;
