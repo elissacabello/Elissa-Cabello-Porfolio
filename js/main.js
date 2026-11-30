@@ -114,13 +114,21 @@ if (aureviaButton && aureviaLightbox) {
 
 
 // Lightboxes de las plantillas de proyectos
-const projectLightboxButton = document.querySelector('.project-lightbox-button');
+const projectLightboxButtons = document.querySelectorAll('.project-lightbox-button');
 const projectLightbox = document.querySelector('.project-lightbox');
 const projectLightboxClose = document.querySelector('.project-lightbox-close');
 const projectZoomImage = projectLightbox?.querySelector('.project-lightbox-stage img');
 
-if (projectLightboxButton && projectLightbox) {
-  projectLightboxButton.addEventListener('click', () => projectLightbox.showModal());
+if (projectLightboxButtons.length && projectLightbox) {
+  projectLightboxButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const sourceImage = button.querySelector('img');
+      if (!sourceImage || !projectZoomImage) return;
+      projectZoomImage.src = sourceImage.currentSrc || sourceImage.src;
+      projectZoomImage.alt = `${sourceImage.alt} ampliada`;
+      projectLightbox.showModal();
+    });
+  });
   projectLightboxClose?.addEventListener('click', () => projectLightbox.close());
   projectZoomImage?.addEventListener('click', () => projectZoomImage.classList.toggle('is-zoomed'));
   projectLightbox.addEventListener('click', event => {
